@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShortLink — Calm System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-header">
+      <div class="brand-tag">ShortLink</div>
+      <h1 class="hero-title">
+        Shorten with <em>clarity.</em>
+      </h1>
+      <p class="hero-subtitle">
+        A SOFTER DIGITAL SPACE FOR YOUR LINKS &amp; ANALYTICS
+      </p>
+    </header>
+
+    <main class="main-grid">
+      <!-- 01. URL Shortener Card -->
+      <section class="soft-card shortener-card" aria-labelledby="section-shorten">
+        <div class="card-header-row">
+          <span id="section-shorten" class="section-label">01 CREATE SHORT LINK</span>
+          <span id="health-badge" class="health-pill" title="Database status">
+            <span class="health-dot"></span>
+            <span class="health-text">Checking...</span>
+          </span>
+        </div>
+
+        <form id="shorten-form" class="shorten-form" novalidate>
+          <div class="pill-input-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </span>
+            <input
+              id="original-url"
+              type="url"
+              placeholder="Paste your long URL here (https://...)"
+              required
+              autocomplete="off"
+            />
+            <span class="input-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              id="toggle-alias-btn"
+              class="icon-btn"
+              title="Custom alias options"
+              aria-expanded="false"
+              aria-controls="alias-drawer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/>
+                <line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="alias-drawer" class="alias-drawer hidden">
+            <div class="pill-input-group pill-input-compact">
+              <span class="alias-prefix">alias /</span>
+              <input
+                id="custom-alias"
+                type="text"
+                placeholder="optional-custom-alias (3–32 chars)"
+                pattern="[a-zA-Z0-9_-]{3,32}"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="shorten-btn" class="btn-primary">
+              <span>Shorten</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div id="result-box" class="result-box hidden">
+          <div class="result-meta">
+            <span class="result-label">YOUR SHORT LINK</span>
+            <a id="result-short-url" href="#" target="_blank" rel="noopener noreferrer" class="result-link"></a>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="copy-result-btn" class="btn-secondary">
+              Copy Link
+            </button>
+            <button type="button" id="inspect-result-btn" class="btn-secondary">
+              View Stats
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Analytics Card -->
+      <section class="soft-card analytics-card" aria-labelledby="section-analytics">
+        <div class="card-header-row analytics-header">
+          <span id="section-analytics" class="section-label">02 CLICK ANALYTICS</span>
+          <div class="segmented-tabs" role="tablist" aria-label="Analytics period">
+            <button type="button" class="tab-btn active" data-period="today" role="tab" aria-selected="true">Today</button>
+            <span class="tab-divider" aria-hidden="true"></span>
+            <button type="button" class="tab-btn" data-period="week" role="tab" aria-selected="false">Week</button>
+            <span class="tab-divider" aria-hidden="true"></span>
+            <button type="button" class="tab-btn" data-period="month" role="tab" aria-selected="false">Month</button>
+          </div>
+        </div>
+
+        <div id="analytics-empty" class="analytics-empty">
+          <p class="empty-title">Select or create a link to view analytics.</p>
+          <p class="empty-sub">Click counts, daily trends, and device breakdowns appear here.</p>
+        </div>
+
+        <div id="analytics-content" class="analytics-content hidden">
+          <div class="stats-hero">
+            <div>
+              <div id="stats-code" class="stats-code">/—</div>
+              <div id="stats-original" class="stats-original"></div>
+            </div>
+            <div class="stats-total-wrap">
+              <span id="stats-total" class="stats-total">0</span>
+              <span class="stats-total-label">TOTAL CLICKS</span>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <div class="subsection-label">DAILY ACTIVITY</div>
+            <div id="daily-bars" class="daily-bars"></div>
+          </div>
+
+          <div class="devices-section">
+            <div class="subsection-label">DEVICES</div>
+            <div id="device-list" class="device-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Recent Links Card -->
+      <section class="soft-card links-card" aria-labelledby="section-links">
+        <div class="card-header-row">
+          <span id="section-links" class="section-label">03 RECENT LINKS</span>
+          <button type="button" id="refresh-links-btn" class="text-action-btn">Refresh</button>
+        </div>
+        <div id="links-list" class="links-list">
+          <p class="empty-sub">Loading links...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 07. Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <div id="toast-icon" class="toast-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div class="toast-body">
+      <div id="toast-title" class="toast-title">All set.</div>
+      <div id="toast-message" class="toast-message">Link copied to clipboard.</div>
+    </div>
+    <button type="button" id="toast-close" class="toast-close" aria-label="Close notification">&times;</button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
