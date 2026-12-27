@@ -59,6 +59,9 @@ function createApp(options = {}) {
   // Serve Calm System Soft UI frontend
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
+  // Avoid querying the database for browser favicon requests
+  app.get('/favicon.ico', (req, res) => res.status(204).end());
+
   // FR-05: Health check
   app.get('/health', async (req, res) => {
     try {
@@ -343,4 +346,7 @@ function createApp(options = {}) {
   return app;
 }
 
-module.exports = { createApp };
+const defaultApp = createApp();
+defaultApp.createApp = createApp;
+
+module.exports = defaultApp;
