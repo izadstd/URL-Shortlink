@@ -288,27 +288,35 @@ function createApp(options = {}) {
 
       const { id: urlId, original_url: originalUrl } = result.rows[0];
 
-      // Respond immediately with 302 Redirect
-      res.redirect(302, originalUrl);
-
-      // Log click asynchronously without blocking the redirect
       const userAgent = req.get('user-agent') || null;
       const rawReferrer = req.get('referer') || req.get('referrer') || null;
       const referrer = rawReferrer ? rawReferrer.slice(0, 255) : null;
 
-      setImmediate(() => {
-        db.query(
-          `INSERT INTO click_logs (url_id, user_agent, referrer)
-           VALUES ($1, $2, $3)`,
-          [urlId, userAgent, referrer]
-        ).catch((logErr) => {
-          logger.error('Failed to log click asynchronously', {
-            urlId,
-            shortCode: short_code,
-            error: logErr.message,
+      const logClick = () =>
+        db
+          .query(
+            `INSERT INTO click_logs (url_id, user_agent, referrer)
+             VALUES ($1, $2, $3)`,
+            [urlId, userAgent, referrer]
+          )
+          .catch((logErr) => {
+            logger.error('Failed to log click asynchronously', {
+              urlId,
+              shortCode: short_code,
+              error: logErr.message,
+            });
           });
-        });
-      });
+
+      if (process.env.VERCEL) {
+        await logClick();
+        return res.redirect(302, originalUrl);
+      }
+
+      // Respond immediately with 302 Redirect on long-running servers
+      res.redirect(302, originalUrl);
+
+      // Log click asynchronously without blocking the redirect
+      setImmediate(logClick);
     } catch (err) {
       next(err);
     }
