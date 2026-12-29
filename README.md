@@ -1,4 +1,4 @@
-# ShortLink API (Mini Bitly) — Calm System
+# ShortLink API (Mini Bitly) 
 
 Layanan pemendek tautan (*URL Shortener*) & analitik klik berbasis **Node.js + Express + PostgreSQL (Supabase)** dengan antarmuka **CALM / SYSTEM (Emerald & Ivory Soft UI)**.
 
