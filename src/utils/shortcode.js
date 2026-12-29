@@ -1,7 +1,16 @@
 const crypto = require('crypto');
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-const RESERVED_ALIASES = new Set(['api', 'health', 'favicon.ico', 'assets', 'static']);
+const RESERVED_ALIASES = new Set([
+  'api',
+  'health',
+  'favicon.ico',
+  'assets',
+  'static',
+  'login',
+  'register',
+  'admin',
+]);
 
 /**
  * Generates a random URL-safe short code of length 6-7 (default 7).

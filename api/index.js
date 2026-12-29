@@ -1,5 +1,3 @@
-const { createApp } = require('../src/app');
-
-const app = createApp();
+const app = require('../src/app');
 
 module.exports = app;
